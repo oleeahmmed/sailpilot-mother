@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftBill by Sailpilot — invoicing, dues and accounts that work offline</title>
+<meta name="description" content="Make invoices by typing or speaking one sentence in Bangla, Banglish or English. Follow dues, stock and cash, with or without internet.">
+<meta name="theme-color" content="#f7e900">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/mocks.css">
+<link rel="stylesheet" href="assets/css/softbill.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-page="softbill">
+<main id="main">
+
+<section class="bhero" id="ai">
+  <div class="bhero__rule" aria-hidden="true"></div>
+  <div class="wrap bhero__in">
+    <div class="bhero__text">
+      <img class="bhero__logo fade" src="assets/img/softbill-wordmark.png" alt="SoftBill" width="190" height="80">
+      <h1 class="lift"><span><span style="--d:1">Say the sale.</span></span><span><span style="--d:2">Get the invoice.</span></span></h1>
+      <p class="lead fade" style="--d:4">Type or speak one sentence in Bangla, Banglish or English. SoftBill finds your customer and products and fills the bill. Nothing is saved until you apply it.</p>
+      <div class="fade bhero__demo" style="--d:5">
+        <div class="say"><span class="say__mic"><i data-i="mic"></i></span><p class="say__text" data-ai-text></p><p class="say__status" data-ai-status></p></div>
+        <div class="seg" data-ai-tabs role="group" aria-label="Example language"></div>
+      </div>
+      <div class="actions fade" style="--d:6"><a class="btn" data-link="softbill" href="#">Open SoftBill <i data-i="arrow"></i></a><a class="btn btn--ghost" href="#studio">Design your invoice</a></div>
+    </div>
+    <div class="bhero__stage fade" style="--d:3" data-tilt-zone><div class="bhero__sheet"><div data-tilt="6"><div data-ai-sheet></div></div></div></div>
+  </div>
+</section>
+
+<section class="brain dark" aria-labelledby="brainTitle">
+  <div class="wrap brain__in">
+    <h2 id="brainTitle" class="rise">It understands how a shop talks</h2>
+    <ol class="reads rise" style="--d:1">
+      <li><span lang="bn">দশ, ek dojon, 5 hajar</span><p>Bangla digits and number words become quantities and prices</p></li>
+      <li><span lang="bn">rahim · rohim · রহিম</span><p>Customers are searched by sound and spelling. If it is only close, it asks “Did you mean?”</p></li>
+      <li><span lang="bn">kolom → pen</span><p>Everyday product words match your catalog, and a pen is never a pencil</p></li>
+      <li><span>Offline first</span><p>The built-in reader needs no internet. You can add your own AI keys, or run a model on your own PC</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section design" id="studio" aria-labelledby="studioTitle">
+  <div class="wrap design__in">
+    <div class="design__controls rise">
+      <div class="head" style="margin:0"><p class="way">The paper you hand over</p><h2 id="studioTitle">Make the bill look like your shop</h2><p class="lead">Edit straight on the sheet. Choose from 8 headers, 7 footers, 6 total box styles and 28 colour palettes, add your logo, and print or save as PDF.</p></div>
+      <fieldset><legend>Document</legend><div class="seg" id="docType" role="group"><button type="button" data-v="INVOICE" aria-pressed="true">Invoice</button><button type="button" data-v="QUOTATION" aria-pressed="false">Quotation</button><button type="button" data-v="PROFORMA" aria-pressed="false">Proforma</button><button type="button" data-v="RECEIPT" aria-pressed="false">Receipt</button></div></fieldset>
+      <fieldset><legend>Colour</legend><div class="swatches" id="palette" role="group"></div></fieldset>
+      <fieldset id="payField"><legend>Money received</legend>
+        <input type="range" id="pay" min="0" max="100" step="5" value="60" aria-label="Amount received">
+        <div class="pay__row"><output id="payOut" class="num"></output><div class="seg" id="payQuick" role="group"><button type="button" data-v="0" aria-pressed="false">None</button><button type="button" data-v="50" aria-pressed="false">Half</button><button type="button" data-v="100" aria-pressed="false">Full</button></div></div>
+        <p class="note">The status and watermark follow the money</p></fieldset>
+    </div>
+    <div class="design__paper rise" style="--d:2" data-tilt-zone><div data-tilt="4"><div id="studioSheet"></div></div></div>
+  </div>
+</section>
+
+<section class="section counter dark" id="counter" aria-labelledby="counterTitle">
+  <div class="wrap">
+    <div class="head head--split rise"><div class="head" style="margin:0"><p class="way">A queue at the counter</p><h2 id="counterTitle">Three of that, one of this, printed</h2></div><p class="lead">Use a USB or Bluetooth barcode scanner, or type a short code with a quantity. Print a 58 or 80 mm receipt or a full A4 invoice, with your bKash, Nagad or Rocket number on it.</p></div>
+    <div class="bench rise">
+      <div class="scanbox">
+        <form id="scanForm"><label for="scan">Scan or type</label><div><input id="scan" value="3*R5" autocomplete="off" spellcheck="false"><button class="btn btn--bill" type="submit">Add</button></div></form>
+        <div class="codes" id="codes" role="group" aria-label="Sample short codes"></div>
+        <ul id="saleLines" aria-live="polite"></ul>
+        <p class="scanbox__total"><span>Total</span><b id="saleTotal" class="num"></b></p>
+        <button type="button" class="btn btn--foam" id="printBtn"><i data-i="print"></i>Print receipt</button>
+      </div>
+      <div class="printer"><div class="printer__body"><span></span></div><div class="printer__paper" id="roll"></div></div>
+      <div class="wallet" data-tilt-zone>
+        <div class="wallet__card" data-tilt="12"><b>Pay with bKash</b><div id="payQr"></div><span class="num">01700-000000</span><small>Merchant, sample number</small></div>
+        <ul class="ticks"><li><i data-i="check"></i><span><b>Returns and exchanges</b><small>Goods go back to stock, money is refunded or kept as credit</small></span></li><li><i data-i="check"></i><span><b>Part payments</b><small>Record each one with its date, method and reference</small></span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dues" id="dues" aria-labelledby="duesTitle">
+  <div class="wrap">
+    <div class="head head--split rise"><div class="head" style="margin:0"><p class="way">Baki</p><h2 id="duesTitle">See who owes you, and how long it has been</h2></div><p class="lead">Dues are grouped by age. Collect against the oldest bills first, hand over a money receipt, and send a polite reminder.</p></div>
+    <div class="dues__grid">
+      <div class="ageing rise">
+        <div class="ageing__top"><b>Outstanding</b><span class="num" id="dueTotal"></span></div>
+        <div class="ageing__bars" id="bars" role="group" aria-label="Dues by age, choose a group"></div>
+        <ul id="debtors" aria-live="polite"></ul>
+      </div>
+      <div class="khata rise" style="--d:2">
+        <div class="khata__top"><b>Statement and reminder</b><div class="seg" id="lang" role="group" aria-label="Language"><button type="button" data-v="bn" aria-pressed="true">বাংলা</button><button type="button" data-v="en" aria-pressed="false">English</button></div></div>
+        <div class="khata__sheet" id="statement"></div>
+        <div class="khata__msg"><p id="message"></p><span><i data-i="send"></i>WhatsApp one by one, or SMS to many</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section offline" id="offline" aria-labelledby="offTitle">
+  <div class="wrap">
+    <div class="head head--split rise"><div class="head" style="margin:0"><p class="way">When the line drops</p><h2 id="offTitle">Pull the plug and keep selling</h2></div><p class="lead">Your books live on the device first. Each computer numbers invoices in its own series, so two counters never collide, and changes sync when the connection returns. Try it below.</p></div>
+    <div class="sync rise" id="sync" data-net="on">
+      <div class="sync__switch"><button type="button" id="net" role="switch" aria-checked="true"><i></i><span>Internet is on</span></button></div>
+      <div class="device" data-d="A"><header><b>Counter PC</b><span class="pill">Synced</span></header><ul></ul><button type="button" class="btn btn--sm">Make a sale</button></div>
+      <div class="cloud"><svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20H200"/></svg><div class="cloud__box"><span id="netIcon"></span><b>Cloud copy</b><small><span id="cloudCount">0</span> invoices</small></div></div>
+      <div class="device" data-d="B"><header><b>Owner’s laptop</b><span class="pill">Synced</span></header><ul></ul><button type="button" class="btn btn--sm">Make a sale</button></div>
+    </div>
+    <p class="note" style="margin-top:16px">A simulation of how syncing behaves. Cloud sync needs a sign-in and an active subscription.</p>
+  </div>
+</section>
+
+<section class="section books" id="books" aria-labelledby="booksTitle">
+  <div class="wrap">
+    <div class="head rise"><p class="way">The whole hisab</p><h2 id="booksTitle">Behind every bill, the books keep up</h2><p class="lead">A finalised invoice takes stock off the shelf and money recorded on it lands in the right account.</p></div>
+    <div class="ledger">
+      <article class="vault rise"><div class="vault__stack"><p style="--c:#0f3d2e"><span>Cash drawer</span><b>৳42,800</b></p><p style="--c:#14213d"><span>Bank</span><b>৳3,18,450</b></p><p style="--c:#a3154f"><span>bKash</span><b>৳26,120</b></p><p style="--c:#a8420f"><span>Nagad</span><b>৳9,340</b></p></div><div><h3>Cash and bank</h3><p>Balances for cash, bank, bKash, Nagad and Rocket, worked out from what you record, with transfers between them.</p></div></article>
+      <article class="shelfbook rise" style="--d:1"><table><caption class="sr">Sample stock movements</caption><tbody><tr><td>Received</td><td>A4 paper</td><td class="mv-in">+40</td></tr><tr><td>Sale</td><td>A4 paper</td><td class="mv-out">−6</td></tr><tr><td>Customer return</td><td>Stapler</td><td class="mv-in">+1</td></tr><tr><td>Damaged</td><td>Gel pens</td><td class="mv-out">−3</td></tr><tr><td>Count</td><td>Box file</td><td class="mv-in">+2</td></tr></tbody></table><div><h3>Stock ledger</h3><p>Every movement with a reason, reorder levels, and one-step reordering into a purchase.</p></div></article>
+      <article class="spend rise" style="--d:2"><div class="spend__bars" role="img" aria-label="Sample spending by category: salaries highest, then rent, utilities, transport and supplies"><span style="--h:1"><b>Salary</b></span><span style="--h:.62"><b>Rent</b></span><span style="--h:.34"><b>Utility</b></span><span style="--h:.26"><b>Travel</b></span><span style="--h:.18"><b>Supply</b></span></div><div><h3>Expenses</h3><p>Categories with monthly budgets, recurring costs, receipt photos and CSV export.</p></div></article>
+      <article class="slip rise"><div class="slip__paper"><b>Payslip, November</b><p><span>Basic</span><span>৳18,000</span></p><p><span>Allowances</span><span>৳6,500</span></p><p><span>Provident fund</span><span>− ৳900</span></p><p class="t"><span>Net pay</span><span>৳23,600</span></p></div><div><h3>Payroll</h3><p>Salary structures, a monthly pay run, printable payslips.</p></div></article>
+      <article class="buy rise" style="--d:1"><ol><li class="done">Ordered</li><li class="done">Received</li><li>Paid</li></ol><div><h3>Purchases and suppliers</h3><p>Receive line by line, track what you still owe and print a supplier statement.</p></div></article>
+    </div>
+    <div class="reports rise">
+      <h3>18 reports, each with dates, print and CSV</h3>
+      <ul><li>Sales summary</li><li>Sales by product</li><li>Sales by category</li><li>Sales by customer</li><li>Invoice register</li><li>Gross and net profit</li><li>Income and expenses</li><li>Customer due ageing</li><li>Supplier due ageing</li><li>Cash and bank summary</li><li>VAT on sales</li><li>Stock valuation</li><li>Stock movement</li><li>Low stock</li><li>Slow-moving stock</li><li>Collection summary</li><li>Purchase summary</li><li>Expenses by category</li></ul>
+      <p class="note">Profit figures are management estimates. VAT is calculated from the rates you enter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section guard dark" id="security" aria-labelledby="guardTitle">
+  <div class="wrap guard__in">
+    <div class="head rise" style="margin:0"><p class="way">Eyes only</p><h2 id="guardTitle">Staff can sell without seeing your profit</h2><p class="lead">Roles and permissions decide who opens what. Put a PIN on expenses, payroll or reports, and read an activity log of who changed which invoice and when.</p>
+      <ul class="ticks"><li><i data-i="check"></i><span><b>Finalised invoices are locked</b><small>Cancel or duplicate them. The history stays</small></span></li><li><i data-i="check"></i><span><b>One account, several companies</b><small>Each company keeps its own books</small></span></li></ul></div>
+    <div class="vaultpad rise" style="--d:2">
+      <div class="pad" id="pad">
+        <p class="pad__title"><i data-i="lock"></i><span id="padMsg">Enter PIN. Try 2580</span></p>
+        <div class="pad__dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="pad__keys" id="keys"></div>
+      </div>
+      <div class="secret" id="secret"><p><span>Net profit, November</span><b class="num">৳1,84,300</b></p><p><span>Salaries paid</span><b class="num">৳2,06,000</b></p><ul><li><span>Tanvir created INV-A-1042</span><time>10:12</time></li><li><span>Ayesha recorded ৳3,000</span><time>16:20</time></li><li><span>Ayesha changed a price</span><time>17:05</time></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section desk" id="desktop" aria-labelledby="deskTitle">
+  <div class="wrap desk__in">
+    <div class="desk__art rise" aria-hidden="true">
+      <div class="win desk__win"><div class="win__bar"><i></i><i></i><i></i><span>SOFTBILL</span></div><div class="app"><nav><b>S</b><i></i><i></i><i></i><i></i><i></i></nav><div class="app__main"><header><b>Dashboard</b><span class="pill">Offline, 2 waiting</span></header><div class="app__kpis"><p><small>Sales</small><b>৳4,82,600</b></p><p><small>Collected</small><b>৳3,96,100</b></p><p><small>Due</small><b>৳86,500</b></p></div><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path class="area" d="M0 96L44 80 88 88 132 58 176 70 220 42 264 54 308 28 352 40 400 14V120H0z"/><path class="line" d="M0 96L44 80 88 88 132 58 176 70 220 42 264 54 308 28 352 40 400 14"/></svg></div></div></div>
+    </div>
+    <div class="head rise" style="margin:0;--d:1"><p class="way">On your computer</p><h2 id="deskTitle">A small Windows app, or just your browser</h2><p class="lead">The Windows installer is about 5 MB and needs no administrator rights. Prefer the browser? It installs as an app and reloads offline.</p>
+      <ul class="ticks"><li><i data-i="check"></i><span><b>Books stay on the PC</b><small>Removing the app does not delete them</small></span></li><li><i data-i="check"></i><span><b>Light, dark and automatic</b><small>Works on tablets and phones too</small></span></li><li><i data-i="check"></i><span><b>Backup you can hold</b><small>Export and import your data as a file</small></span></li></ul>
+      <div class="actions"><a class="btn btn--bill" data-link="softbill" href="#">Open SoftBill <i data-i="arrow"></i></a></div></div>
+  </div>
+</section>
+
+<section class="section all" aria-labelledby="allTitle">
+  <div class="wrap">
+    <div class="head rise"><p class="way">The full manifest</p><h2 id="allTitle">Everything in SoftBill</h2></div>
+    <div class="index rise">
+      <section><h4>Selling</h4><ul><li>Invoices, quotations, proformas, receipts</li><li>Edit directly on the A4 sheet</li><li>SoftBill AI, typed or spoken</li><li>Barcode scanner and short codes</li><li>Thermal and A4 printing, PDF</li><li>Part payments and watermarks</li><li>Warranty and item photos on lines</li><li>Returns and exchanges</li></ul></section>
+      <section><h4>Customers and dues</h4><ul><li>Customer dashboard and history</li><li>Credit limits</li><li>Due ageing and collection</li><li>Money receipts</li><li>Statements in Bangla or English</li><li>WhatsApp and SMS reminders</li><li>Bill calendar with rescheduling</li></ul></section>
+      <section><h4>Stock and buying</h4><ul><li>Products and categories</li><li>Stock ledger and adjustments</li><li>Low stock and reorder</li><li>Purchases and receiving</li><li>Suppliers and statements</li><li>Supplier payments</li></ul></section>
+      <section><h4>Money</h4><ul><li>Cash, bank and mobile wallets</li><li>Expenses and budgets</li><li>Payroll and payslips</li><li>Day closing</li><li>Dashboard and revenue</li><li>18 reports with CSV</li></ul></section>
+      <section><h4>Team</h4><ul><li>Team chat</li><li>Email center with invoice attachments</li><li>Users, roles and permissions</li><li>Page PIN</li><li>Activity log</li><li>Notifications</li></ul></section>
+      <section><h4>Your data</h4><ul><li>Works offline</li><li>Multi-device sync</li><li>Several companies per account</li><li>Backup export and import</li><li>Windows app and installable web app</li><li>Support center and subscription page</li></ul></section>
+    </div>
+  </div>
+</section>
+
+<section class="bclose">
+  <div class="wrap section close__in">
+    <div class="head rise" style="margin:0"><p class="way">Next bill</p><h2>Make it with one sentence</h2></div>
+    <div class="actions rise" style="--d:2"><a class="btn" data-link="softbill" href="#">Open SoftBill <i data-i="arrow"></i></a><a class="btn btn--ghost" href="commerce.html">Selling online too? See Commerce</a></div>
+  </div>
+</section>
+</main>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/vendor/qrcode.js"></script>
+<script src="assets/js/mocks.js"></script>
+<script src="assets/js/softbill.js"></script>
+</body>
+</html>

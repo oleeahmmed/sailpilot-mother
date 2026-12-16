@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sailpilot — online store, point of sale and billing for shops in Bangladesh</title>
+<meta name="description" content="Sailpilot makes two products: Commerce, an online store with a point of sale, and SoftBill, billing and accounts that keep working offline.">
+<meta name="theme-color" content="#eef2ef">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/mocks.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-page="home">
+<main id="main">
+
+<section class="hero">
+  <div class="hero__sea" id="sea">
+    <a class="harbour harbour--a" href="commerce.html"><span class="mono">Harbour 01</span><b>Commerce</b></a>
+    <a class="harbour harbour--b" href="softbill.html"><span class="mono">Harbour 02</span><b>SoftBill</b></a>
+  </div>
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="way fade">Made for shops in Bangladesh</p>
+      <h1 class="lift"><span><span style="--d:1">Keep your</span></span><span><span style="--d:2">shop on</span></span><span><span style="--d:3">course</span></span></h1>
+      <p class="lead fade" style="--d:4">Sailpilot builds two products. Commerce puts your shop online and runs the counter. SoftBill writes the bills, tracks who owes you and works without internet.</p>
+      <div class="actions fade" style="--d:5">
+        <a class="btn btn--sea" href="commerce.html">Explore Commerce <i data-i="arrow"></i></a>
+        <a class="btn btn--bill" href="softbill.html">Explore SoftBill <i data-i="arrow"></i></a>
+      </div>
+    </div>
+    <div class="hero__objects" data-tilt-zone>
+      <a class="hero__phone" href="commerce.html" aria-label="Commerce"><div data-tilt="9"><div class="phone"><div id="heroStore"></div></div></div></a>
+      <a class="hero__sheet" href="softbill.html" aria-label="SoftBill"><div data-tilt="9"><div id="heroInvoice"></div></div></a>
+      <div class="hero__toast hero__toast--order chip-card"><div class="chip-card__row"><span class="chip-card__ico"><i data-i="cart"></i></span><div><b>New order, ৳1,310</b><br><small>Cash on delivery, Mirpur</small></div></div></div>
+      <div class="hero__toast hero__toast--paid chip-card"><div class="chip-card__row"><span class="chip-card__ico" style="--c:var(--pos)"><i data-i="check"></i></span><div><b>৳3,000 received</b><br><small>bKash, balance ৳2,000</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="voyage" id="day" aria-labelledby="dayTitle">
+  <div class="voyage__pin">
+    <div class="wrap voyage__head">
+      <p class="way">One trading day</p>
+      <h2 id="dayTitle">From opening the shutter to closing the books</h2>
+    </div>
+    <div class="voyage__view">
+      <ol class="voyage__track">
+        <li class="stop" data-p="softbill">
+          <div class="stop__art">
+            <div class="art-scan">
+              <div class="art-scan__field"><span class="mono">3*R5</span><i></i></div>
+              <div id="scanCode" class="art-scan__code"></div>
+              <div class="art-scan__line"><span>Miniket rice 5 kg<small>3 × ৳420</small></span><b>৳1,260</b></div>
+            </div>
+          </div>
+          <div class="stop__text"><time class="mono">09:00</time><h3>Open the counter</h3><p>Scan a barcode or type a short code with a quantity. The receipt prints on a 58 or 80 mm printer.</p><a href="softbill.html#counter"><span class="dot" style="--c:#d9c900"></span>SoftBill</a></div>
+        </li>
+        <li class="stop" data-p="commerce">
+          <div class="stop__art">
+            <div class="art-order">
+              <div class="art-order__top"><b>Order #1048</b><span>Pending</span></div>
+              <div class="art-order__items" id="orderItems"></div>
+              <div class="art-order__sum"><span>Cash on delivery</span><b>৳1,310</b></div>
+            </div>
+          </div>
+          <div class="stop__text"><time class="mono">10:30</time><h3>An order arrives online</h3><p>A shopper checks out on your store, paying cash on delivery or through SSLCommerz. You get the order with its items and address.</p><a href="commerce.html#orders"><span class="dot" style="--c:#1e6be6"></span>Commerce</a></div>
+        </li>
+        <li class="stop" data-p="commerce">
+          <div class="stop__art">
+            <div class="art-fraud">
+              <div class="art-fraud__ring" style="--v:92"><b>92%</b><small>delivered</small></div>
+              <div><b>Low risk</b><p>23 of 25 past parcels received</p><span class="art-fraud__btn"><i data-i="truck"></i>Post to courier</span></div>
+            </div>
+          </div>
+          <div class="stop__text"><time class="mono">12:15</time><h3>Check the buyer, send the parcel</h3><p>Look up the phone number’s delivery history, then post the order to Steadfast or Pathao from the same screen.</p><a href="commerce.html#orders"><span class="dot" style="--c:#1e6be6"></span>Commerce</a></div>
+        </li>
+        <li class="stop" data-p="softbill">
+          <div class="stop__art">
+            <div class="art-chat">
+              <p lang="bn">প্রিয় রহিম ট্রেডার্স, আপনার বকেয়া ৳২,০০০। বিল INV-A-1042। অনুগ্রহ করে পরিশোধ করবেন।<small>16:02 ✓✓</small></p>
+              <span class="mono">Reminder sent on WhatsApp</span>
+            </div>
+          </div>
+          <div class="stop__text"><time class="mono">16:00</time><h3>Ask for what is owed</h3><p>See dues by age, print a statement in Bangla or English, and remind customers by WhatsApp or SMS.</p><a href="softbill.html#dues"><span class="dot" style="--c:#d9c900"></span>SoftBill</a></div>
+        </li>
+        <li class="stop" data-p="softbill">
+          <div class="stop__art">
+            <div class="art-close">
+              <b>Day closing</b><span class="mono">01 Dec 2026</span>
+              <p><span>Sales</span><b>৳48,260</b></p><p><span>Cash received</span><b>৳31,400</b></p><p><span>bKash and Nagad</span><b>৳9,850</b></p><p><span>Paid out</span><b>− ৳6,200</b></p><p class="art-close__t"><span>Cash drawer should gain</span><b>৳25,200</b></p>
+            </div>
+          </div>
+          <div class="stop__text"><time class="mono">21:00</time><h3>Close the day</h3><p>Sales, money received by method, payments out and what the drawer should hold, on one printable sheet.</p><a href="softbill.html#books"><span class="dot" style="--c:#d9c900"></span>SoftBill</a></div>
+        </li>
+      </ol>
+      <div class="voyage__course" aria-hidden="true"><i></i><span><svg viewBox="-20 -36 42 50"><path d="M1-32Q18-18 17-2H1Z" fill="#fff" stroke="#0b1d2c" stroke-width="1.6"/><path d="M-2-26Q-14-14-17-2H-2Z" fill="#c4441d"/><path d="M-18 2H20Q12 12-10 11Z" fill="#0b1d2c"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tc dark" aria-labelledby="tcTitle">
+  <div class="wrap">
+    <div class="head head--split rise">
+      <div class="head" style="margin:0"><p class="way">Harbour 01, Commerce</p><h2 id="tcTitle">An online store that shares its shelves with your counter</h2></div>
+      <p class="lead">One catalog feeds your storefront and your point of sale, with orders, stock, couriers and marketing managed from one admin.</p>
+    </div>
+    <div class="tc__stage" data-tilt-zone>
+      <div class="tc__store" data-depth="40"><div class="win"><div class="win__bar"><i></i><i></i><i></i><span>nodipantry.thesailpilot.com</span></div><div id="tcStore"></div></div></div>
+      <div class="tc__pos" data-depth="130">
+        <div class="mini-pos" role="img" aria-label="Sample point of sale cart">
+          <header><b>Point of sale</b><span class="mono">Counter 1</span></header>
+          <div class="mini-pos__tiles" id="tcTiles"></div>
+          <footer><p><span>VAT 5%</span><span>৳55</span></p><p class="mini-pos__total"><span>Total</span><b>৳1,155</b></p><span class="mini-pos__go">Place order</span></footer>
+        </div>
+      </div>
+    </div>
+    <div class="tc__facts rise">
+      <ul class="ticks"><li><i data-i="check"></i><span><b>12 store themes</b><small>Each with light and dark colours</small></span></li><li><i data-i="check"></i><span><b>Steadfast and Pathao</b><small>Post parcels from the order</small></span></li></ul>
+      <ul class="ticks"><li><i data-i="check"></i><span><b>Barcode point of sale</b><small>Thermal and A4 slips</small></span></li><li><i data-i="check"></i><span><b>Coupons, loyalty, flash sales</b><small>Plus newsletter and search settings</small></span></li></ul>
+      <div class="tc__cta"><a class="btn btn--foam" href="commerce.html">See all of Commerce <i data-i="arrow"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tb" aria-labelledby="tbTitle">
+  <div class="wrap tb__in" id="ai">
+    <div class="tb__text rise">
+      <img class="tb__logo" src="assets/img/softbill-wordmark.png" alt="SoftBill" width="200" height="85">
+      <h2 id="tbTitle">Say the sale in your own words</h2>
+      <p class="lead">Type or speak one sentence in Bangla, Banglish or English. SoftBill finds the customer and products and lays out the invoice for you to check. It can do this offline.</p>
+      <div class="say"><span class="say__mic"><i data-i="mic"></i></span><p class="say__text" data-ai-text></p><p class="say__status" data-ai-status aria-live="off">Listening</p></div>
+      <div class="seg" data-ai-tabs role="group" aria-label="Example language"></div>
+      <a class="btn" href="softbill.html">See all of SoftBill <i data-i="arrow"></i></a>
+    </div>
+    <div class="tb__paper rise" data-tilt-zone style="--d:2"><div data-tilt="5"><div data-ai-sheet></div></div></div>
+  </div>
+</section>
+
+<section class="section choose" id="choose" aria-labelledby="chooseTitle">
+  <div class="wrap">
+    <div class="head rise"><p class="way">Pick your heading</p><h2 id="chooseTitle">Which one does your shop need?</h2><p class="lead">Commerce is for selling online as well as in person. SoftBill is for billing, dues and accounts, with or without a connection.</p></div>
+    <div class="compare rise">
+      <table>
+        <thead><tr><th scope="col"><span class="sr">Need</span></th><th scope="col"><span class="dot" style="--c:#1e6be6"></span>Commerce</th><th scope="col"><span class="dot" style="--c:#d9c900"></span>SoftBill</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Sell from your own website</th><td data-y>Storefront, cart and checkout</td><td data-n>No</td></tr>
+          <tr><th scope="row">Sell at the counter</th><td data-y>Point of sale</td><td data-y>Barcode billing and receipts</td></tr>
+          <tr><th scope="row">Keep working without internet</th><td data-n>No</td><td data-y>Yes, syncs later</td></tr>
+          <tr><th scope="row">Deliver by courier</th><td data-y>Steadfast and Pathao</td><td data-n>No</td></tr>
+          <tr><th scope="row">Collect payment</th><td data-y>Cash on delivery, SSLCommerz</td><td data-y>Record cash, bank, bKash, Nagad, Rocket</td></tr>
+          <tr><th scope="row">Follow customer dues</th><td data-n>No</td><td data-y>Ageing, statements, reminders</td></tr>
+          <tr><th scope="row">Run accounts</th><td data-y>Sales and profit reports</td><td data-y>Purchases, expenses, payroll, cash and bank</td></tr>
+          <tr><th scope="row">Win repeat buyers</th><td data-y>Coupons, loyalty, newsletter</td><td data-n>No</td></tr>
+          <tr><th scope="row">Where it runs</th><td data-y>In the web browser</td><td data-y>Windows app or browser</td></tr>
+        </tbody>
+        <tfoot><tr><td></td><td><a class="btn btn--sea btn--sm" href="commerce.html">Explore Commerce</a></td><td><a class="btn btn--bill btn--sm" href="softbill.html">Explore SoftBill</a></td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="nightfall dark">
+  <div class="nightfall__sea" id="night"></div>
+  <div class="wrap section close__in">
+    <div class="head rise" style="margin:0"><p class="way">Set sail</p><h2>Start with the part of your shop that hurts most today</h2></div>
+    <div class="actions rise" style="--d:2"><a class="btn btn--sea" data-link="createStore" href="#">Create your store</a><a class="btn btn--bill" data-link="softbill" href="#">Open SoftBill</a></div>
+  </div>
+</section>
+</main>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/mocks.js"></script>
+<script src="assets/js/chart.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

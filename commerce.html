@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sailpilot Commerce — online store and point of sale for Bangladeshi merchants</title>
+<meta name="description" content="A themeable online store with point of sale, orders, courier posting, stock, marketing and staff controls in one admin.">
+<meta name="theme-color" content="#0a2150">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/mocks.css">
+<link rel="stylesheet" href="assets/css/commerce.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-page="commerce">
+<main id="main">
+
+<section class="chero">
+  <div class="chero__sea" id="sea"></div>
+  <div class="wrap chero__top">
+    <div>
+      <p class="way fade">Sailpilot Commerce</p>
+      <h1 class="lift"><span><span style="--d:1">One shop, online</span></span><span><span style="--d:2">and over the counter</span></span></h1>
+    </div>
+    <div class="chero__side fade" style="--d:4">
+      <p class="lead">Open an online store, ring up walk-in sales and run orders, stock and delivery from the same admin and the same catalog.</p>
+      <div class="actions"><a class="btn btn--sea" data-link="createStore" href="#">Create your store <i data-i="arrow"></i></a><a class="btn btn--ghost" href="#pos">Try the point of sale</a></div>
+    </div>
+  </div>
+  <div class="wrap chero__stage" data-tilt-zone>
+    <div class="chero__win"><div data-tilt="3"><div class="win"><div class="win__bar"><i></i><i></i><i></i><span>nodipantry.thesailpilot.com</span></div><div id="heroStore"></div></div></div></div>
+    <div class="chero__phone" data-depth="110"><div data-tilt="10"><div class="phone"><div id="heroPhone"></div></div></div></div>
+    <div class="chero__feed" data-depth="190" aria-hidden="true" id="feed"></div>
+  </div>
+</section>
+
+<section class="section themes" id="themes" aria-labelledby="themesTitle">
+  <div class="wrap">
+    <div class="head head--split rise"><div class="head" style="margin:0"><p class="way">Your storefront</p><h2 id="themesTitle">Twelve themes. Pick one and watch the shop change</h2></div>
+      <p class="lead">Each theme carries its own colours, heading type and corner shape, in light and dark. Preview it with your store name before you publish, or set your own brand colour.</p></div>
+    <div class="studio rise">
+      <div class="studio__rail">
+        <div class="studio__list" id="themeList" role="group" aria-label="Store themes"></div>
+      </div>
+      <div class="studio__view">
+        <div class="studio__tools"><p><b id="themeName"></b><span id="themeFor"></span></p><div class="seg" id="mode" role="group" aria-label="Colour mode"><button type="button" data-v="light" aria-pressed="true">Light</button><button type="button" data-v="dark" aria-pressed="false">Dark</button></div></div>
+        <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>yourstore.thesailpilot.com</span></div><div id="themeStore"></div></div>
+      </div>
+    </div>
+    <ul class="strip rise">
+      <li><b>Home page you arrange</b><span>Hero slider, featured categories, flash sale, best deals and trending shelves</span></li>
+      <li><b>Product pages</b><span>Variants, image gallery with video, reviews, specifications, compare</span></li>
+      <li><b>Shopper accounts</b><span>Orders, addresses, wishlist, returns, reviews and loyalty points</span></li>
+      <li><b>Your own pages</b><span>Header menu, footer, notice ticker, blog, FAQ and policy pages</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="journey dark" id="orders" aria-labelledby="ordersTitle">
+  <div class="wrap journey__in">
+    <div class="journey__text">
+      <div class="head"><p class="way">From cart to doorstep</p><h2 id="ordersTitle">Follow one order all the way</h2></div>
+      <ol class="legs">
+        <li class="leg is-live"><h3>The shopper checks out</h3><p>Cash on delivery or SSLCommerz, with coupons and loyalty points. There is also a chat-style checkout that asks one question at a time.</p></li>
+        <li class="leg"><h3>You check the phone number</h3><p>See how that buyer’s past parcels went before you pay to ship this one.</p></li>
+        <li class="leg"><h3>Post it to a courier</h3><p>Send the order to Steadfast or Pathao from the order screen and print the invoice.</p></li>
+        <li class="leg"><h3>Everyone can follow it</h3><p>Shoppers track the order on your store. Returns link back to the order if something comes home.</p></li>
+      </ol>
+    </div>
+    <div class="journey__stage" aria-hidden="true">
+      <div class="journey__sticky">
+        <div class="deck" id="deck">
+          <article class="card card--checkout is-live">
+            <div class="phone"><div class="chat">
+              <header><b>Nodi Pantry</b><small>Chat checkout</small></header>
+              <p class="bot">Where should we deliver?</p><p class="me">House 12, Road 5, Mirpur 10</p>
+              <p class="bot">How would you like to pay?</p><p class="me">Cash on Delivery</p>
+              <p class="bot">Total <b>৳1,310</b>. Shall I place the order?</p><span class="chat__go">Place order</span>
+            </div></div>
+          </article>
+          <article class="card card--risk">
+            <div class="panel">
+              <header><b>Delivery history</b><span class="mono">01700-000000</span></header>
+              <div class="gauge"><svg viewBox="0 0 200 112"><path d="M16 100a84 84 0 01168 0" class="gauge__bg"/><path d="M16 100a84 84 0 01168 0" class="gauge__fg" pathLength="100"/></svg><p><b>92%</b><span>of parcels received</span></p></div>
+              <dl><div><dt>Sent</dt><dd>25</dd></div><div><dt>Received</dt><dd>23</dd></div><div><dt>Returned</dt><dd>2</dd></div></dl>
+              <p class="panel__verdict"><i data-i="shield"></i>Low risk</p>
+            </div>
+          </article>
+          <article class="card card--post">
+            <div class="panel panel--slip">
+              <header><b>Order #1048</b><span class="mono">Ready to ship</span></header>
+              <div class="slip__to"><b>Sadia Rahman</b><span>House 12, Road 5, Mirpur 10, Dhaka</span></div>
+              <div id="slipCode"></div>
+              <div class="slip__pick"><span class="on">Steadfast</span><span>Pathao</span></div>
+              <p class="slip__cod"><span>Collect on delivery</span><b>৳1,310</b></p>
+              <span class="slip__go"><i data-i="truck"></i>Post to courier</span>
+            </div>
+          </article>
+          <article class="card card--track">
+            <div class="panel">
+              <header><b>Track order</b><span class="mono">#1048</span></header>
+              <svg class="map" viewBox="0 0 320 150"><path class="map__water" d="M0 96c60-30 90 24 150 4s80-62 170-40v90H0z"/><path class="map__route" d="M34 112C90 40 150 132 196 82s70-40 90-48"/><circle cx="34" cy="112" r="7"/><circle cx="286" cy="34" r="7" class="map__end"/><text x="22" y="138">Your shop</text><text x="238" y="22">Mirpur 10</text></svg>
+              <ol class="timeline"><li class="done">Order placed<small>10:30</small></li><li class="done">Confirmed<small>10:48</small></li><li class="done">With courier<small>12:20</small></li><li>Delivered<small>Expected tomorrow</small></li></ol>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pos" id="pos" aria-labelledby="posTitle">
+  <div class="wrap">
+    <div class="head head--split rise"><div class="head" style="margin:0"><p class="way">At the counter</p><h2 id="posTitle">Ring up a sale. Go on, tap the shelf</h2></div>
+      <p class="lead">Scan or tap, add a member by phone, apply a discount or coupon and print. Each product variant gets its own tile, and receipts go to a USB thermal printer or an A4 slip.</p></div>
+    <div class="till rise">
+      <div class="till__shelf" id="shelf"></div>
+      <div class="till__cart">
+        <header><b>Current sale</b><button type="button" class="till__clear" id="clear">Clear</button></header>
+        <ul id="lines" aria-live="polite"></ul>
+        <div class="till__sum">
+          <div class="seg" id="disc" role="group" aria-label="Discount"><button type="button" data-v="0" aria-pressed="true">No discount</button><button type="button" data-v="5" aria-pressed="false">5%</button><button type="button" data-v="10" aria-pressed="false">10%</button></div>
+          <p><span>Subtotal</span><span id="sub"></span></p><p><span>Discount</span><span id="off"></span></p><p><span>VAT 5%</span><span id="vat"></span></p>
+          <p class="till__total"><span>Total</span><b id="total"></b></p>
+          <button type="button" class="btn btn--sea" id="place">Place order and print</button>
+        </div>
+      </div>
+      <div class="till__printer" aria-live="polite"><div class="till__slot"></div><div class="till__paper" id="paper"></div></div>
+    </div>
+    <p class="note" style="margin-top:16px">A working demonstration with sample products. Nothing is saved or sent.</p>
+  </div>
+</section>
+
+<section class="section stock" id="stock" aria-labelledby="stockTitle">
+  <div class="wrap">
+    <div class="head rise"><p class="way">Back of the shop</p><h2 id="stockTitle">Know what you have and where it sits</h2></div>
+    <div class="stock__grid">
+      <div class="label-maker rise">
+        <div class="label-maker__sheet">
+          <div class="tag"><b id="tagName">Sundarban honey</b><div id="tagCode"></div><p><span class="mono" id="tagSku"></span><b id="tagPrice">৳650</b></p></div>
+        </div>
+        <form class="label-maker__form" onsubmit="return false">
+          <label>Product code<input id="sku" value="HONEY-500" maxlength="14" autocomplete="off" spellcheck="false"></label>
+          <p>Type a code to draw its barcode. In the admin you generate, print and scan labels, and import or export products in bulk.</p>
+        </form>
+      </div>
+      <div class="places rise" style="--d:2">
+        <div class="places__map" id="places">
+          <svg viewBox="0 0 520 330" aria-hidden="true"><path d="M96 82C190 40 250 150 330 122M96 82C110 180 190 250 250 262M330 122C400 190 330 250 250 262M330 122C380 70 420 70 440 78" class="places__lines"/></svg>
+          <button type="button" style="--x:18%;--y:25%" data-v="0">Main warehouse</button><button type="button" style="--x:63%;--y:37%" data-v="1">Dhanmondi branch</button><button type="button" style="--x:48%;--y:80%" data-v="2">Uttara branch</button><button type="button" style="--x:84%;--y:22%" data-v="3">Honey vendor</button>
+        </div>
+        <div class="places__info" id="placeInfo" aria-live="polite"></div>
+      </div>
+    </div>
+    <ul class="strip rise">
+      <li><b>Warehouses and branches</b><span>Stock levels, value and low-stock items per location</span></li>
+      <li><b>Vendors</b><span>What you hold from each supplier, their sales and gross profit</span></li>
+      <li><b>Categories and attributes</b><span>Nested categories, sizes, colours and other variants</span></li>
+      <li><b>Recycle bin</b><span>Bring back a product you removed by mistake</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section grow" id="grow" aria-labelledby="growTitle">
+  <div class="wrap">
+    <div class="head head--split rise"><div class="head" style="margin:0"><p class="way">Bring them back</p><h2 id="growTitle">Reasons to visit your shop again</h2></div><p class="lead">The selling tools live next to your products, so an offer is a few fields and not another subscription somewhere else.</p></div>
+    <div class="shelf-g">
+      <article class="flash rise"><div><h3>Flash sale</h3><p>A timed offer with its own shelf on the home page.</p></div><div class="flash__clock num" id="clock"><span><b>05</b>hours</span><span><b>42</b>min</span><span><b>18</b>sec</span></div></article>
+      <article class="coupon rise" style="--d:1"><p><b>15%</b><span>off dry food</span></p><div><span class="mono">Coupon code</span><strong>NODI15</strong></div><h3>Coupons</h3></article>
+      <article class="loyal rise" style="--d:2" data-tilt-zone><div class="loyal__card" data-tilt="14"><span>Nodi Pantry rewards</span><b class="num">480</b><small>points, worth ৳48 on the next order</small></div><div><h3>Loyalty points</h3><p>You set how points are earned and what they are worth.</p></div></article>
+      <article class="post rise"><div class="post__card"><header><i></i><span><b>Nodi Pantry</b><small>Just now</small></span></header><p>New in: whole cumin, 100 g, ৳120</p><img src="assets/img/cumin.jpg" alt="A bowl of whole cumin" loading="lazy"></div><div><h3>Facebook auto-post</h3><p>Share a new product to your page as you add it.</p></div></article>
+      <article class="seo rise" style="--d:1"><div class="seo__card"><span>nodipantry.thesailpilot.com › product</span><b>Ajwa dates 500 g | Nodi Pantry</b><p>Soft Ajwa dates, packed fresh. ৳750 with delivery across Bangladesh.</p></div><div><h3>Search settings</h3><p>Titles, descriptions, sitemap, robots rules and Google Analytics.</p></div></article>
+      <article class="mail rise" style="--d:2"><div class="mail__stack"><span></span><span></span><span><b>This week at Nodi Pantry</b><small>To your newsletter list</small></span></div><div><h3>Newsletter, SMS and chat</h3><p>Email your subscribers, send order texts and answer shoppers from the admin.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section team dark" id="team" aria-labelledby="teamTitle">
+  <div class="wrap team__in">
+    <div class="head rise" style="margin:0"><p class="way">Your crew</p><h2 id="teamTitle">Give each person only the keys they need</h2><p class="lead">Staff accounts, roles with permissions, an activity log and a switch that closes the storefront while you work on it.</p>
+      <ul class="ticks"><li><i data-i="check"></i><span><b>Dashboard and reports</b><small>Revenue, profit, orders, stock and customers by date range</small></span></li><li><i data-i="check"></i><span><b>Customer records</b><small>Orders, wishlist and loyalty on one page</small></span></li><li><i data-i="check"></i><span><b>Support tickets</b><small>Raise an issue with Sailpilot from inside the admin</small></span></li></ul></div>
+    <div class="team__panels rise" style="--d:2">
+      <div class="keys">
+        <div class="keys__head"><b>Roles</b><div class="seg" id="roles" role="group" aria-label="Example role"><button type="button" data-v="owner" aria-pressed="true">Owner</button><button type="button" data-v="cashier" aria-pressed="false">Cashier</button><button type="button" data-v="stock" aria-pressed="false">Stock staff</button></div></div>
+        <ul id="perms"></ul>
+      </div>
+      <div class="mode">
+        <div class="keys__head"><b>Store status</b><div class="seg" id="status" role="group" aria-label="Store status"><button type="button" data-v="live" aria-pressed="true">Live</button><button type="button" data-v="soon" aria-pressed="false">Coming soon</button><button type="button" data-v="fix" aria-pressed="false">Maintenance</button></div></div>
+        <div class="mode__screen" id="screen" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section launch" id="launch" aria-labelledby="launchTitle">
+  <div class="wrap launch__in">
+    <div class="head rise" style="margin:0"><p class="way">Open your doors</p><h2 id="launchTitle">Name your shop. That is the first step</h2><p class="lead">Verify your email, name the business and your store is created with a free subdomain. Load demo products if you want to look around first, and connect your own domain later.</p></div>
+    <form class="claim rise" id="claim" style="--d:2">
+      <label for="shopName">Your shop name</label>
+      <input id="shopName" placeholder="Nodi Pantry" autocomplete="organization" maxlength="40">
+      <p class="claim__url"><i data-i="lock"></i><span><b id="slug">nodipantry</b>.thesailpilot.com</span></p>
+      <button class="btn btn--sea" type="submit">Create your store <i data-i="arrow"></i></button>
+      <small>The address shown is a preview. Availability is checked when you sign up.</small>
+    </form>
+  </div>
+</section>
+
+<section class="section all" aria-labelledby="allTitle">
+  <div class="wrap">
+    <div class="head rise"><p class="way">The full manifest</p><h2 id="allTitle">Everything in Commerce</h2></div>
+    <div class="index rise">
+      <section><h4>Storefront</h4><ul><li>12 themes, light and dark</li><li>Brand colour and logo</li><li>Hero slider and home sections</li><li>Search, categories and filters</li><li>Product variants, gallery and video</li><li>Compare, wishlist and reviews</li><li>Offers page and flash sales</li><li>Blog, FAQ, policy and custom pages</li></ul></section>
+      <section><h4>Checkout and delivery</h4><ul><li>Cart and checkout</li><li>Chat-style checkout</li><li>Cash on delivery</li><li>SSLCommerz online payment</li><li>Delivery fee settings</li><li>Order tracking</li><li>Steadfast and Pathao posting</li><li>Phone-number fraud check</li></ul></section>
+      <section><h4>Orders and counter</h4><ul><li>Order management and status</li><li>Returns</li><li>Order invoices and invoice settings</li><li>Point of sale with barcode scan</li><li>Thermal and A4 slips</li><li>VAT, discount and coupons</li><li>Paid sales and POS reports</li></ul></section>
+      <section><h4>Catalog and stock</h4><ul><li>Products, categories, attributes</li><li>Image upload and cropping</li><li>Import and export</li><li>Barcode generation and printing</li><li>Inventory and low stock</li><li>Warehouses and branches</li><li>Vendors</li></ul></section>
+      <section><h4>Marketing</h4><ul><li>Coupons</li><li>Loyalty points</li><li>Newsletter</li><li>SMS and email settings</li><li>Facebook auto-post</li><li>SEO, sitemap and robots</li><li>Google Analytics</li><li>Notice ticker and customer chat</li></ul></section>
+      <section><h4>Running the business</h4><ul><li>Dashboard and reports</li><li>Customers</li><li>Staff, roles and permissions</li><li>Activity log</li><li>Coming soon and maintenance modes</li><li>Free subdomain and custom domain</li><li>Plans, billing and support tickets</li></ul></section>
+    </div>
+  </div>
+</section>
+
+<section class="nightfall dark">
+  <div class="nightfall__sea" id="night"></div>
+  <div class="wrap section close__in">
+    <div class="head rise" style="margin:0"><p class="way">Cast off</p><h2>Your first product can be on sale today</h2></div>
+    <div class="actions rise" style="--d:2"><a class="btn btn--sea" data-link="createStore" href="#">Create your store <i data-i="arrow"></i></a><a class="btn btn--ghost" href="softbill.html">Billing only? See SoftBill</a></div>
+  </div>
+</section>
+</main>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/mocks.js"></script>
+<script src="assets/js/chart.js"></script>
+<script src="assets/js/commerce.js"></script>
+</body>
+</html>
